@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- I-EDIT: pangalan mo -->
+  <title>Dani | Portfolio</title>
+  <meta name="description" content="Portfolio ni Dani: mga websites at Figma designs.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E👩‍💻%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #eceeff;
+      --paper-2: #e0e3fb;
+      --ink: #1b1a45;
+      --muted: #565a85;
+      --line: #c8cdf0;
+      --accent: #ffd23f;
+      --accent-ink: #1b1a45;
+      --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+      --body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --paper: #12112e;
+        --paper-2: #1a1941;
+        --ink: #eceeff;
+        --muted: #a6abd6;
+        --line: #2d2c5e;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    body {
+      margin: 0; background: var(--paper); color: var(--ink);
+      font-family: var(--body); font-size: 1.0625rem; line-height: 1.6;
+    }
+    a { color: inherit; }
+    a:focus-visible, button:focus-visible, input:focus-visible, canvas:focus-visible {
+      outline: 3px solid var(--accent); outline-offset: 3px;
+    }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 1.5rem; }
+    .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+    /* ---------- Header ---------- */
+    header.top {
+      position: sticky; top: 0; z-index: 10;
+      background: var(--paper);
+      background: color-mix(in srgb, var(--paper) 88%, transparent);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+    header.top .wrap { display: flex; justify-content: space-between; align-items: center; height: 4rem; }
+    .logo { font-family: var(--display); font-weight: 800; font-size: 1.25rem; text-decoration: none; letter-spacing: -0.02em; }
+    nav a { margin-left: 1.5rem; text-decoration: none; color: var(--muted); font-weight: 500; }
+    nav a:hover { color: var(--ink); text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 3px; text-underline-offset: 6px; }
+
+    /* ---------- Hero ---------- */
+    .hero { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 2rem; align-items: center; padding: 2.5rem 0 4rem; }
+    .hero h1 {
+      font-family: var(--display); font-weight: 800;
+      font-size: clamp(2.75rem, 6.6vw, 4.75rem); line-height: 1; letter-spacing: -0.04em; margin: 0 0 1.5rem;
+    }
+    .hero h1 mark { background: var(--accent); color: var(--accent-ink); padding: 0 0.12em; border-radius: 0.12em; }
+    .hero p { max-width: 30rem; color: var(--muted); margin: 0 0 2rem; font-size: 1.15rem; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+    .btn {
+      display: inline-block; padding: 0.85rem 1.4rem; font-weight: 500; text-decoration: none;
+      border-radius: 999px; border: 2px solid var(--ink);
+      background: var(--ink); color: var(--paper);
+    }
+    .btn:hover { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+    .btn.ghost { background: transparent; color: var(--ink); }
+    .btn.ghost:hover { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+
+    .stage { position: relative; width: 100%; max-width: 470px; aspect-ratio: 1 / 1.08; justify-self: center; }
+    .stage .disc {
+      position: absolute; left: 9%; top: 15%; width: 82%; aspect-ratio: 1; border-radius: 50%;
+      background: var(--accent);
+    }
+    .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: pointer; touch-action: pan-y; border-radius: 1rem; }
+    .stage .hint {
+      position: absolute; left: 50%; bottom: 0; transform: translateX(-50%);
+      font-size: 0.9rem; color: var(--muted); background: var(--paper-2);
+      padding: 0.2rem 0.9rem; border-radius: 999px; white-space: nowrap; pointer-events: none;
+    }
+    .stage.no3d { display: none; }
+
+    /* ---------- Sections ---------- */
+    section { padding: 4rem 0; border-top: 1px solid var(--line); }
+    h2 { font-family: var(--display); font-weight: 800; font-size: clamp(2rem, 5vw, 3rem); letter-spacing: -0.03em; line-height: 1; margin: 0 0 0.75rem; }
+    .lede { color: var(--muted); max-width: 34rem; margin: 0 0 2rem; }
+
+    /* ---------- Projects ---------- */
+    .controls input {
+      width: 100%; max-width: 32rem; padding: 0.8rem 1.1rem; font: inherit; color: var(--ink);
+      background: var(--paper-2); border: 2px solid transparent; border-radius: 999px;
+    }
+    .controls input::placeholder { color: var(--muted); }
+    .controls input:focus-visible { border-color: var(--accent); outline: none; }
+    .filters { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
+    .chip {
+      font: inherit; font-size: 0.9rem; padding: 0.3rem 0.9rem; cursor: pointer;
+      color: var(--ink); background: transparent; border: 1.5px solid var(--line); border-radius: 999px;
+    }
+    .chip:hover { border-color: var(--ink); }
+    .chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); font-weight: 500; }
+    .count { color: var(--muted); font-size: 0.95rem; margin: 1.5rem 0 0.5rem; }
+
+    .row { border-bottom: 1px solid var(--line); }
+    .row-head {
+      width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+      padding: 1.4rem 0; background: none; border: 0; cursor: pointer; text-align: left; font: inherit; color: var(--ink);
+    }
+    .row-head h3 { font-family: var(--display); font-weight: 700; font-size: clamp(1.4rem, 3.5vw, 2rem); letter-spacing: -0.02em; line-height: 1.1; margin: 0 0 0.2rem; }
+    .row-head:hover h3 { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 4px; text-underline-offset: 6px; }
+    .row-tags { color: var(--muted); font-size: 0.95rem; }
+    .caret {
+      flex: none; width: 2.25rem; height: 2.25rem; border: 2px solid var(--line); border-radius: 50%;
+      display: grid; place-items: center; font-size: 1.25rem; transition: transform 0.2s, background 0.2s;
+    }
+    .caret::before { content: "+"; line-height: 1; }
+    .row-head:hover .caret { border-color: var(--ink); }
+    .row-head[aria-expanded="true"] .caret { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); transform: rotate(45deg); }
+    .panel { padding: 0 0 2rem; }
+    .panel[hidden] { display: none; }
+    .panel p { margin: 0 0 1.25rem; color: var(--muted); max-width: 38rem; }
+    .panel-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+    .small-btn {
+      font: inherit; font-weight: 500; font-size: 0.95rem; cursor: pointer; text-decoration: none;
+      padding: 0.5rem 1.1rem; border-radius: 999px; color: var(--ink);
+      background: transparent; border: 2px solid var(--ink); display: inline-block;
+    }
+    .small-btn:hover { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+    .preview { margin-top: 1.25rem; border: 2px solid var(--line); border-radius: 1rem; overflow: hidden; background: #fff; }
+    .preview iframe { display: block; width: 100%; height: 460px; border: 0; }
+    .preview small { display: block; padding: 0.6rem 1rem; color: var(--muted); background: var(--paper-2); font-size: 0.85rem; }
+    .empty { color: var(--muted); padding: 1.5rem 0; }
+
+    /* ---------- About ---------- */
+    .about { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 3rem; align-items: start; }
+    .about p { margin: 0; max-width: 34rem; }
+    .skills { display: flex; flex-wrap: wrap; gap: 0.5rem; padding: 0; list-style: none; margin: 0; }
+    .skills li { padding: 0.35rem 1rem; background: var(--accent); color: var(--accent-ink); border-radius: 999px; font-weight: 500; }
+    .about h3 { font-family: var(--display); font-size: 1.1rem; margin: 0 0 0.9rem; }
+
+    /* ---------- Contact ---------- */
+    .contact-mail {
+      display: inline-block; font-family: var(--display); font-weight: 800; letter-spacing: -0.03em;
+      font-size: clamp(1.4rem, 5.5vw, 3.25rem); line-height: 1.1; word-break: break-word;
+      text-decoration-color: var(--accent); text-decoration-thickness: 6px; text-underline-offset: 8px;
+    }
+    .contact-links { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.5rem; }
+
+    footer { padding: 2rem 0 3rem; color: var(--muted); font-size: 0.95rem; border-top: 1px solid var(--line); }
+
+    @media (max-width: 760px) {
+      .hero { grid-template-columns: 1fr; padding-top: 1.5rem; }
+      .stage { max-width: 380px; }
+      .about { grid-template-columns: 1fr; gap: 2rem; }
+      nav a { margin-left: 1rem; }
+      .preview iframe { height: 380px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <!-- I-EDIT: pangalan mo -->
+      <a class="logo" href="#top">Dani</a>
+      <nav>
+        <a href="#projects">Projects</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap" id="top">
+    <div class="hero">
+      <div>
+        <!-- I-EDIT: pangalan at ano ang ginagawa mo -->
+        <h1>Hi, I’m <mark>Dani</mark>.<br>I design and build websites.</h1>
+        <p>Isang maikling intro tungkol sa’yo: ano ang pinag-aaralan o trabaho mo, at anong klaseng websites at designs ang gusto mong gawin.</p>
+        <div class="btn-row">
+          <a class="btn" href="#projects">Tingnan ang projects</a>
+          <a class="btn ghost" href="#contact">Mag-message</a>
+        </div>
+      </div>
+
+      <div class="stage" id="stage">
+        <div class="disc" aria-hidden="true"></div>
+        <canvas id="hero-canvas" tabindex="0" role="button"
+                aria-label="3D character ni Dani. I-click o pindutin ang Enter para kumaway siya."></canvas>
+        <span class="hint">I-click mo ako!</span>
+      </div>
+    </div>
+
+    <section id="projects">
+      <h2>Projects</h2>
+      <p class="lede">Mga websites at Figma designs na ginawa ko. I-click ang project para makita ang detalye at preview.</p>
+      <!-- Ang listahan ng projects ay nasa PROJECTS sa baba ng file (hanapin ang "I-EDIT ANG PROJECTS DITO") -->
+      <div class="controls">
+        <label class="visually-hidden" for="search">Maghanap ng project</label>
+        <input id="search" type="search" placeholder="Maghanap ng project o tech...">
+        <div id="filters" class="filters" role="group" aria-label="I-filter ayon sa tech"></div>
+      </div>
+      <p id="count" class="count" aria-live="polite"></p>
+      <div id="project-list"></div>
+    </section>
+
+    <section id="about">
+      <div class="about">
+        <div>
+          <h2>About</h2>
+          <!-- I-EDIT: kuwento mo -->
+          <p>Isulat dito ang kuwento mo: saan ka nag-aaral o nagtatrabaho, paano ka nagsimulang mag-design at mag-code, at ano ang gusto mong matutunan next.</p>
+        </div>
+        <div>
+          <h3>Skills</h3>
+          <ul class="skills">
+            <!-- I-EDIT: mga skills mo -->
+            <li>Figma</li><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Git</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2>Contact</h2>
+      <p class="lede">Open ako sa mga oportunidad at collaboration. Mag-message ka lang.</p>
+      <!-- I-EDIT: email at links mo -->
+      <a class="contact-mail" href="mailto:your.email@example.com">your.email@example.com</a>
+      <div class="contact-links">
+        <a class="small-btn" href="https://github.com/daniiii-xoxo" target="_blank" rel="noopener">GitHub</a>
+        <a class="small-btn" href="https://www.linkedin.com/in/your-profile" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <!-- I-EDIT: pangalan mo -->
+      &copy; 2026 Dani
+    </div>
+  </footer>
+
+  <!-- Three.js para sa 3D character -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <script>
+    /* ============================================================
+       3D CHARACTER
+       Gawa sa simpleng hugis (walang external na model file).
+       Sumusunod ang ulo niya sa mouse mo. I-click siya para tumalon at kumaway.
+       Para palitan ang kulay, hanapin ang COLORS sa baba.
+       ============================================================ */
+    (function () {
+      const canvas = document.getElementById("hero-canvas");
+      const stage = document.getElementById("stage");
+      let renderer;
+      try {
+        if (!window.THREE) throw new Error("no three");
+        renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true });
+      } catch (err) {
+        stage.classList.add("no3d");
+        return;
+      }
+
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      /* ---- I-EDIT ANG MGA KULAY DITO ---- */
+      const COLORS = {
+        skin: 0xdfa57c,
+        skinShade: 0xc98a66,
+        hair: 0x33202c,
+        top: 0x7b6cff,
+        topDark: 0x5a4bdb,
+        skirt: 0xff7aa8,
+        shoes: 0xffffff,
+        eyes: 0x2b1a22,
+        blush: 0xff8fa3,
+        accent: 0xffd23f
+      };
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 100);
+      camera.position.set(0, 0.8, 9.8);
+      camera.lookAt(0, 0.6, 0);
+
+      scene.add(new THREE.HemisphereLight(0xffffff, 0x9a93ff, 0.95));
+      const key = new THREE.DirectionalLight(0xffffff, 0.85);
+      key.position.set(3, 5, 5);
+      scene.add(key);
+      const rim = new THREE.DirectionalLight(0xffe28a, 0.45);
+      rim.position.set(-4, 2, -3);
+      scene.add(rim);
+
+      const mat = (color, rough) => new THREE.MeshStandardMaterial({
+        color: color, roughness: rough === undefined ? 0.45 : rough, metalness: 0.05
+      });
+      const sphere = (r, sx, sy, sz, material) => {
+        const m = new THREE.Mesh(new THREE.SphereGeometry(r, 40, 32), material);
+        m.scale.set(sx, sy, sz);
+        return m;
+      };
+
+      /* ---- Build the character ---- */
+      const skinMat = mat(COLORS.skin, 0.6);
+      const hairMat = mat(COLORS.hair, 0.5);
+
+      const root = new THREE.Group();
+      scene.add(root);
+
+      // Body: hoodie, skirt, legs, shoes
+      const body = new THREE.Group();
+      root.add(body);
+      const torso = sphere(0.75, 1, 1.1, 0.85, mat(COLORS.top));
+      body.add(torso);
+      const pin = sphere(0.12, 1, 1, 0.3, mat(COLORS.accent, 0.3));
+      pin.position.set(0.3, 0.15, 0.56);
+      body.add(pin);
+
+      const skirt = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.95, 0.6, 40), mat(COLORS.skirt, 0.55));
+      skirt.position.y = -0.72;
+      body.add(skirt);
+
+      [-0.25, 0.25].forEach(function (x) {
+        const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 0.5, 16), skinMat);
+        leg.position.set(x, -1.2, 0);
+        body.add(leg);
+        const shoe = sphere(0.21, 1, 0.6, 1.45, mat(COLORS.shoes, 0.5));
+        shoe.position.set(x, -1.45, 0.12);
+        body.add(shoe);
+      });
+
+      // Head
+      const head = new THREE.Group();
+      head.position.y = 1.3;
+      head.add(sphere(0.85, 1, 0.95, 0.95, skinMat));
+
+      // Hair: back, fringe, face-framing locks, buns
+      const hairBack = sphere(0.92, 1.05, 1, 0.95, hairMat);
+      hairBack.position.set(0, 0.12, -0.12);
+      head.add(hairBack);
+      const hairLong = sphere(0.85, 1.05, 1.1, 0.6, hairMat);
+      hairLong.position.set(0, -0.5, -0.35);
+      head.add(hairLong);
+      const fringe = sphere(0.5, 1.55, 0.5, 0.35, hairMat);
+      fringe.position.set(0, 0.52, 0.62);
+      head.add(fringe);
+      [-1, 1].forEach(function (s) {
+        const lock = sphere(0.3, 0.5, 1.25, 0.5, hairMat);
+        lock.position.set(s * 0.78, 0.1, 0.33);
+        head.add(lock);
+        const bun = sphere(0.3, 1, 1, 1, hairMat);
+        bun.position.set(s * 0.55, 0.98, -0.1);
+        head.add(bun);
+        const tie = new THREE.Mesh(new THREE.TorusGeometry(0.27, 0.045, 10, 28), mat(COLORS.skirt, 0.4));
+        tie.rotation.x = Math.PI / 2;
+        tie.position.set(s * 0.55, 0.82, -0.1);
+        head.add(tie);
+      });
+
+      // Face
+      const eyeMat = mat(COLORS.eyes, 0.2);
+      const shineMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
+      const eyes = [-0.3, 0.3].map(function (x) {
+        const e = sphere(0.1, 0.9, 1.25, 0.4, eyeMat);
+        e.position.set(x, -0.02, 0.745);
+        const shine = sphere(0.032, 1, 1, 1, shineMat);
+        shine.position.set(0.03, 0.045, 0.1);
+        e.add(shine);
+        head.add(e);
+        return e;
+      });
+      [-1, 1].forEach(function (s) {
+        const brow = sphere(0.1, 1.3, 0.18, 0.2, hairMat);
+        brow.position.set(s * 0.3, 0.22, 0.705);
+        brow.rotation.z = s * -0.15;
+        head.add(brow);
+        const cheek = sphere(0.12, 1, 0.6, 0.3, new THREE.MeshStandardMaterial({
+          color: COLORS.blush, roughness: 0.8, transparent: true, opacity: 0.65
+        }));
+        cheek.position.set(s * 0.5, -0.2, 0.6);
+        head.add(cheek);
+      });
+      const nose = sphere(0.035, 1, 1, 1, mat(COLORS.skinShade, 0.6));
+      nose.position.set(0, -0.12, 0.79);
+      head.add(nose);
+      const mouth = new THREE.Mesh(
+        new THREE.TorusGeometry(0.1, 0.018, 8, 24, Math.PI),
+        mat(0xb5475f, 0.5)
+      );
+      mouth.rotation.z = Math.PI; // arc faces down = smile
+      mouth.position.set(0, -0.26, 0.745);
+      head.add(mouth);
+      root.add(head);
+
+      // Arms (pivot at the shoulder so rotation looks natural)
+      function makeArm(side) {
+        const pivot = new THREE.Group();
+        pivot.position.set(side * 0.68, 0.38, 0);
+        const sleeve = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.12, 0.6, 20), mat(COLORS.topDark));
+        sleeve.position.y = -0.3;
+        pivot.add(sleeve);
+        const hand = sphere(0.15, 1, 1, 1, skinMat);
+        hand.position.y = -0.66;
+        pivot.add(hand);
+        root.add(pivot);
+        return pivot;
+      }
+      const armR = makeArm(1);
+      const armL = makeArm(-1);
+
+      // Soft ground shadow
+      const sc = document.createElement("canvas");
+      sc.width = sc.height = 128;
+      const sctx = sc.getContext("2d");
+      const grad = sctx.createRadialGradient(64, 64, 4, 64, 64, 62);
+      grad.addColorStop(0, "rgba(27,26,69,0.45)");
+      grad.addColorStop(1, "rgba(27,26,69,0)");
+      sctx.fillStyle = grad;
+      sctx.fillRect(0, 0, 128, 128);
+      const shadow = new THREE.Mesh(
+        new THREE.PlaneGeometry(2.6, 2.6),
+        new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(sc), transparent: true, depthWrite: false })
+      );
+      shadow.rotation.x = -Math.PI / 2;
+      shadow.position.y = -1.62;
+      scene.add(shadow);
+
+      /* ---- State ---- */
+      const clock = new THREE.Clock();
+      let target = { hx: 0, hy: 0, by: 0 };
+      let cur = { hx: 0, hy: 0, by: 0 };
+      let jumpT = -1;
+      let waveUntil = reduceMotion ? 0 : 3.2;
+      let happyUntil = 0;
+      let nextBlink = 2.5;
+      let blinkUntil = 0;
+      let armRz = 0.12, armLz = -0.12;
+
+      function poke() {
+        if (reduceMotion) {
+          happyUntil = clock.getElapsedTime() + 1.2;
+          renderOnce();
+          return;
+        }
+        const t = clock.getElapsedTime();
+        jumpT = 0;
+        waveUntil = t + 1.8;
+        happyUntil = t + 1.8;
+      }
+
+      canvas.addEventListener("click", poke);
+      canvas.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); poke(); }
+      });
+
+      window.addEventListener("pointermove", function (e) {
+        const r = stage.getBoundingClientRect();
+        const cx = r.left + r.width / 2;
+        const cy = r.top + r.height * 0.35;
+        const nx = Math.max(-1, Math.min(1, (e.clientX - cx) / 400));
+        const ny = Math.max(-1, Math.min(1, (e.clientY - cy) / 400));
+        target.hy = nx * 0.75;
+        target.hx = ny * 0.4;
+        target.by = nx * 0.25;
+        if (reduceMotion) renderOnce();
+      });
+
+      /* ---- Sizing ---- */
+      function resize() {
+        const w = stage.clientWidth, h = stage.clientHeight;
+        if (!w || !h) return;
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.setSize(w, h, false);
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+        if (reduceMotion) renderOnce();
+      }
+      if (window.ResizeObserver) new ResizeObserver(resize).observe(stage);
+      else window.addEventListener("resize", resize);
+      resize();
+
+      /* ---- Animation ---- */
+      function update(dt) {
+        const t = clock.getElapsedTime();
+
+        cur.hx += (target.hx - cur.hx) * 0.08;
+        cur.hy += (target.hy - cur.hy) * 0.08;
+        cur.by += (target.by - cur.by) * 0.08;
+        head.rotation.set(cur.hx, cur.hy, 0);
+        body.rotation.y = cur.by;
+
+        let y = 0;
+        if (!reduceMotion) {
+          y = Math.sin(t * 1.6) * 0.07;
+          const intro = Math.min(t / 0.9, 1);
+          y += Math.pow(1 - intro, 3) * 3.2; // drops in on page load
+          if (jumpT >= 0) {
+            jumpT += dt / 0.7;
+            if (jumpT >= 1) jumpT = -1;
+            else y += Math.sin(jumpT * Math.PI) * 0.5;
+          }
+          const breathe = 1 + Math.sin(t * 2) * 0.015;
+          torso.scale.set(1, 1.1 * breathe, 0.85);
+        }
+        root.position.y = y;
+        const s = Math.max(0.5, 1 - y * 0.2);
+        shadow.scale.set(s, s, s);
+        shadow.material.opacity = Math.max(0.25, 1 - y * 0.3);
+
+        // Arms
+        const waving = t < waveUntil;
+        const jumping = jumpT >= 0;
+        const tR = waving ? 2.5 + Math.sin(t * 11) * 0.28 : 0.12 + (reduceMotion ? 0 : Math.sin(t * 1.6) * 0.05);
+        const tL = jumping ? -1.9 : -0.12 - (reduceMotion ? 0 : Math.sin(t * 1.6 + 1) * 0.05);
+        armRz += (tR - armRz) * 0.15;
+        armLz += (tL - armLz) * 0.15;
+        armR.rotation.z = armRz;
+        armL.rotation.z = armLz;
+
+        // Eyes: blink and happy squint
+        if (!reduceMotion && t > nextBlink) {
+          blinkUntil = t + 0.12;
+          nextBlink = t + 2.5 + Math.random() * 3;
+        }
+        const happy = t < happyUntil;
+        const blinking = t < blinkUntil;
+        eyes.forEach(function (e) {
+          e.scale.set(happy ? 1.2 : 0.9, blinking ? 0.1 : (happy ? 0.4 : 1.25), 0.4);
+        });
+        const m = happy ? 1.45 : 1;
+        mouth.scale.set(m, m, 1);
+      }
+
+      function renderOnce() {
+        update(0);
+        renderer.render(scene, camera);
+      }
+
+      let running = false;
+      function loop() {
+        if (!running) return;
+        update(Math.min(clock.getDelta(), 0.05));
+        renderer.render(scene, camera);
+        requestAnimationFrame(loop);
+      }
+      function start() {
+        if (running || reduceMotion) return;
+        running = true;
+        clock.getDelta();
+        requestAnimationFrame(loop);
+      }
+      function stop() { running = false; }
+
+      if (reduceMotion) {
+        renderOnce();
+      } else if ("IntersectionObserver" in window) {
+        new IntersectionObserver(function (entries) {
+          entries[0].isIntersecting ? start() : stop();
+        }).observe(stage);
+      } else {
+        start();
+      }
+      document.addEventListener("visibilitychange", function () {
+        document.hidden ? stop() : start();
+      });
+    })();
+  </script>
+
+  <script>
+    /* ============================================================
+       I-EDIT ANG PROJECTS DITO
+       Kopyahin ang isang { ... }, bloke para magdagdag ng project.
+       - name: pangalan ng project
+       - description: isa o dalawang pangungusap
+       - tags: mga tech na ginamit (ito ang lalabas sa filter buttons)
+       - repo: link sa GitHub repo (pwedeng iwanang "")
+       - demo: link sa live website mo (pwedeng iwanang "")
+       - figma: link sa Figma design mo (pwedeng iwanang "")
+       Kapag may demo o figma, may lalabas na Preview button na
+       magpapakita nito sa loob ng page. Awtomatikong madadagdag
+       ang filter na "Website" at "Figma" base sa mga link mo.
+
+       PAALALA SA FIGMA: sa Figma, i-click ang Share at gawing
+       "Anyone with the link can view", tapos i-copy ang link.
+       ============================================================ */
+    const PROJECTS = [
+      {
+        name: "Studio",
+        description: "Maikling paliwanag kung ano ang project at anong problema ang sinosolusyunan nito.",
+        tags: ["HTML", "CSS", "JavaScript"],
+        repo: "https://github.com/daniiii-xoxo/studio",
+        demo: "",
+        figma: ""
+      },
+      {
+        name: "Pangalan ng Website 2",
+        description: "Deskripsyon ng website, kasama ang Figma design nito.",
+        tags: ["React", "UI Design"],
+        repo: "",
+        demo: "https://daniiii-xoxo.github.io",
+        figma: "https://www.figma.com/design/ILAGAY-DITO-ANG-FILE-ID/Pangalan"
+      },
+      {
+        name: "Pangalan ng Figma Design",
+        description: "Deskripsyon ng design, halimbawa ay mobile app o landing page.",
+        tags: ["UI Design", "Mobile"],
+        repo: "",
+        demo: "",
+        figma: "https://www.figma.com/design/ILAGAY-DITO-ANG-FILE-ID/Pangalan"
+      }
+    ];
+    /* ============== Hanggang dito lang ang kailangan mong i-edit ============== */
+
+    // Awtomatikong dagdag na tags: "Website" at "Figma"
+    PROJECTS.forEach(function (p) {
+      p.tags = Array.from(new Set([].concat(p.demo ? ["Website"] : [], p.figma ? ["Figma"] : [], p.tags)));
+    });
+    const figmaEmbed = function (url) {
+      return "https://www.figma.com/embed?embed_host=share&url=" + encodeURIComponent(url);
+    };
+
+    const list = document.getElementById("project-list");
+    const filtersEl = document.getElementById("filters");
+    const searchEl = document.getElementById("search");
+    const countEl = document.getElementById("count");
+    let activeTag = "All";
+
+    function el(tag, props, children) {
+      const node = document.createElement(tag);
+      Object.assign(node, props || {});
+      (children || []).forEach(function (c) { node.append(c); });
+      return node;
+    }
+
+    function linkBtn(label, href) {
+      return el("a", { className: "small-btn", href: href, target: "_blank", rel: "noopener", textContent: label });
+    }
+
+    function buildRow(p, index) {
+      const panelId = "panel-" + index;
+      const head = el("button", { className: "row-head", type: "button" }, [
+        el("span", {}, [
+          el("h3", { textContent: p.name }),
+          el("span", { className: "row-tags", textContent: p.tags.join(", ") })
+        ]),
+        el("span", { className: "caret" })
+      ]);
+      head.setAttribute("aria-expanded", "false");
+      head.setAttribute("aria-controls", panelId);
+
+      const actions = el("div", { className: "panel-actions" });
+      if (p.repo) actions.append(linkBtn("Source code", p.repo));
+      if (p.demo) actions.append(linkBtn("Open live site", p.demo));
+      if (p.figma) actions.append(linkBtn("Open sa Figma", p.figma));
+
+      const previewBox = el("div");
+      let openKey = null;
+      const previewBtns = [];
+
+      function addPreview(key, label, src, note) {
+        const btn = el("button", { className: "small-btn", type: "button", textContent: "Preview " + label });
+        btn.dataset.label = label;
+        btn.addEventListener("click", function () {
+          const closing = openKey === key;
+          previewBox.replaceChildren();
+          previewBtns.forEach(function (b) { b.textContent = "Preview " + b.dataset.label; });
+          openKey = null;
+          if (closing) return;
+          previewBox.append(el("div", { className: "preview" }, [
+            el("iframe", { src: src, title: "Preview ng " + p.name + " (" + label + ")", loading: "lazy", allowFullscreen: true }),
+            el("small", { textContent: note })
+          ]));
+          btn.textContent = "Isara ang preview";
+          openKey = key;
+        });
+        previewBtns.push(btn);
+        actions.append(btn);
+      }
+
+      if (p.demo) {
+        addPreview("demo", "website", p.demo,
+          "Kapag blangko ang preview, hindi ito pinapayagan ng site. Gamitin ang Open live site.");
+      }
+      if (p.figma) {
+        addPreview("figma", "design", figmaEmbed(p.figma),
+          "Kapag may error, siguraduhing naka-set sa Anyone with the link can view ang Figma file.");
+      }
+
+      const panel = el("div", { className: "panel", id: panelId, hidden: true }, [
+        el("p", { textContent: p.description }),
+        actions,
+        previewBox
+      ]);
+
+      head.addEventListener("click", function () {
+        const open = head.getAttribute("aria-expanded") === "true";
+        head.setAttribute("aria-expanded", String(!open));
+        panel.hidden = open;
+      });
+
+      return el("div", { className: "row" }, [head, panel]);
+    }
+
+    function render() {
+      const q = searchEl.value.trim().toLowerCase();
+      const shown = PROJECTS.filter(function (p) {
+        const inTag = activeTag === "All" || p.tags.includes(activeTag);
+        const text = (p.name + " " + p.description + " " + p.tags.join(" ")).toLowerCase();
+        return inTag && text.includes(q);
+      });
+      list.replaceChildren.apply(list, shown.length
+        ? shown.map(buildRow)
+        : [el("p", { className: "empty", textContent: "Walang project na tugma. Subukan ang ibang salita o i-click ang All." })]);
+      countEl.textContent = shown.length + " sa " + PROJECTS.length + " projects";
+    }
+
+    function buildFilters() {
+      const tags = ["All"].concat(Array.from(new Set(PROJECTS.flatMap(function (p) { return p.tags; }))));
+      filtersEl.replaceChildren.apply(filtersEl, tags.map(function (t) {
+        const chip = el("button", { className: "chip", type: "button", textContent: t });
+        chip.setAttribute("aria-pressed", String(t === activeTag));
+        chip.addEventListener("click", function () {
+          activeTag = t;
+          buildFilters();
+          render();
+        });
+        return chip;
+      }));
+    }
+
+    searchEl.addEventListener("input", render);
+    buildFilters();
+    render();
+  </script>
+</body>
+</html>
