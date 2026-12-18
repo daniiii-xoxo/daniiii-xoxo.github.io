@@ -3,210 +3,241 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- I-EDIT: pangalan mo -->
-  <title>Dani | Portfolio</title>
-  <meta name="description" content="Portfolio ni Dani: mga websites at Figma designs.">
+  <!-- EDIT: your name -->
+  <title>Daniela Ann Cabiladas | Portfolio</title>
+  <meta name="description" content="Portfolio of Daniela Ann Cabiladas, an IT student focused on frontend development and UI/UX design.">
+  <meta name="theme-color" content="#ffd23f">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Daniela Ann Cabiladas | Portfolio">
+  <meta property="og:description" content="Websites and Figma designs by Daniela Ann Cabiladas.">
+  <script>try { var t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E👩‍💻%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
   <style>
     :root {
-      --paper: #eceeff;
-      --paper-2: #e0e3fb;
-      --ink: #1b1a45;
-      --muted: #565a85;
-      --line: #c8cdf0;
-      --accent: #ffd23f;
-      --accent-ink: #1b1a45;
+      --paper: #e6e9ff; --ink: #1b1a45; --muted: #4b507e; --line: rgba(27, 26, 69, 0.16);
+      --accent: #ffd23f; --accent-ink: #1b1a45;
+      --glass: rgba(255, 255, 255, 0.42); --glass-inner: rgba(255, 255, 255, 0.4);
+      --glass-strong: rgba(255, 255, 255, 0.78); --glass-border: rgba(255, 255, 255, 0.8);
+      --glass-hi: rgba(255, 255, 255, 0.85); --glass-shadow: 0 12px 40px rgba(70, 60, 170, 0.18);
+      --blur: 20px;
+      --blob1: rgba(255, 210, 63, 0.6); --blob2: rgba(255, 122, 168, 0.5);
+      --blob3: rgba(123, 108, 255, 0.55); --blob4: rgba(90, 210, 255, 0.45);
       --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
       --body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
     }
+    :root[data-theme="dark"] {
+      --paper: #0d0c26; --ink: #eceeff; --muted: #b4b9e4; --line: rgba(255, 255, 255, 0.16);
+      --glass: rgba(38, 36, 100, 0.42); --glass-inner: rgba(255, 255, 255, 0.08);
+      --glass-strong: rgba(30, 28, 84, 0.82); --glass-border: rgba(255, 255, 255, 0.16);
+      --glass-hi: rgba(255, 255, 255, 0.2); --glass-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+      --blob1: rgba(255, 210, 63, 0.22); --blob2: rgba(255, 122, 168, 0.3);
+      --blob3: rgba(123, 108, 255, 0.5); --blob4: rgba(90, 210, 255, 0.24);
+    }
     @media (prefers-color-scheme: dark) {
-      :root {
-        --paper: #12112e;
-        --paper-2: #1a1941;
-        --ink: #eceeff;
-        --muted: #a6abd6;
-        --line: #2d2c5e;
+      :root:not([data-theme="light"]) {
+        --paper: #0d0c26; --ink: #eceeff; --muted: #b4b9e4; --line: rgba(255, 255, 255, 0.16);
+        --glass: rgba(38, 36, 100, 0.42); --glass-inner: rgba(255, 255, 255, 0.08);
+        --glass-strong: rgba(30, 28, 84, 0.82); --glass-border: rgba(255, 255, 255, 0.16);
+        --glass-hi: rgba(255, 255, 255, 0.2); --glass-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+        --blob1: rgba(255, 210, 63, 0.22); --blob2: rgba(255, 122, 168, 0.3);
+        --blob3: rgba(123, 108, 255, 0.5); --blob4: rgba(90, 210, 255, 0.24);
       }
     }
+
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+    html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-    body {
-      margin: 0; background: var(--paper); color: var(--ink);
-      font-family: var(--body); font-size: 1.0625rem; line-height: 1.6;
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--body); font-size: 1.0625rem; line-height: 1.6; }
+    /* Colorful lights in the background. This is what shows through the glass. */
+    body::before {
+      content: ""; position: fixed; inset: -10%; z-index: -1; pointer-events: none;
+      background:
+        radial-gradient(34rem 34rem at 12% 6%, var(--blob1), transparent 65%),
+        radial-gradient(32rem 32rem at 92% 18%, var(--blob2), transparent 65%),
+        radial-gradient(40rem 40rem at 78% 92%, var(--blob3), transparent 65%),
+        radial-gradient(30rem 30rem at 4% 80%, var(--blob4), transparent 65%);
     }
     a { color: inherit; }
-    a:focus-visible, button:focus-visible, input:focus-visible, canvas:focus-visible {
-      outline: 3px solid var(--accent); outline-offset: 3px;
-    }
+    a:focus-visible, button:focus-visible, input:focus-visible, canvas:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
     .wrap { max-width: 1040px; margin: 0 auto; padding: 0 1.5rem; }
     .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-    /* ---------- Header ---------- */
-    header.top {
-      position: sticky; top: 0; z-index: 10;
-      background: var(--paper);
-      background: color-mix(in srgb, var(--paper) 88%, transparent);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+    /* ---------- Glass: large panels ---------- */
+    header.top .wrap, .stage, section, .bubble {
+      background: var(--glass); border: 1px solid var(--glass-border);
+      -webkit-backdrop-filter: blur(var(--blur)) saturate(170%); backdrop-filter: blur(var(--blur)) saturate(170%);
+      box-shadow: var(--glass-shadow), inset 0 1px 0 var(--glass-hi);
     }
-    header.top .wrap { display: flex; justify-content: space-between; align-items: center; height: 4rem; }
-    .logo { font-family: var(--display); font-weight: 800; font-size: 1.25rem; text-decoration: none; letter-spacing: -0.02em; }
-    nav a { margin-left: 1.5rem; text-decoration: none; color: var(--muted); font-weight: 500; }
+
+    /* ---------- Header: floating glass pill ---------- */
+    header.top { position: sticky; top: 0; z-index: 10; padding: 0.75rem 1.5rem 0; }
+    header.top .wrap { max-width: calc(1040px - 3rem); padding: 0 1.25rem; height: 3.5rem; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; border-radius: 999px; }
+    nav { display: flex; align-items: center; justify-content: center; gap: 1.5rem; white-space: nowrap; }
+    nav a { text-decoration: none; color: var(--muted); font-weight: 500; }
     nav a:hover { color: var(--ink); text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 3px; text-underline-offset: 6px; }
+    .theme-btn {
+      justify-self: end; font: inherit; font-size: 0.9rem; cursor: pointer; padding: 0.25rem 0.6rem; border-radius: 999px;
+      color: var(--ink); line-height: 1.4; background: var(--glass-inner); border: 1px solid var(--glass-border); box-shadow: inset 0 1px 0 var(--glass-hi);
+    }
+    .theme-btn:hover { background: var(--glass-strong); }
 
     /* ---------- Hero ---------- */
-    .hero { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 2rem; align-items: center; padding: 2.5rem 0 4rem; }
-    .hero h1 {
-      font-family: var(--display); font-weight: 800;
-      font-size: clamp(2.75rem, 6.6vw, 4.75rem); line-height: 1; letter-spacing: -0.04em; margin: 0 0 1.5rem;
-    }
+    .hero { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 2rem; align-items: center; padding: 3rem 0; }
+    .hero h1 { font-family: var(--display); font-weight: 800; font-size: clamp(2.75rem, 6.6vw, 4.75rem); line-height: 1; letter-spacing: -0.04em; margin: 0 0 1.5rem; }
     .hero h1 mark { background: var(--accent); color: var(--accent-ink); padding: 0 0.12em; border-radius: 0.12em; }
     .hero p { max-width: 30rem; color: var(--muted); margin: 0 0 2rem; font-size: 1.15rem; }
     .btn-row { display: flex; flex-wrap: wrap; gap: 0.75rem; }
-    .btn {
-      display: inline-block; padding: 0.85rem 1.4rem; font-weight: 500; text-decoration: none;
-      border-radius: 999px; border: 2px solid var(--ink);
-      background: var(--ink); color: var(--paper);
-    }
-    .btn:hover { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
-    .btn.ghost { background: transparent; color: var(--ink); }
-    .btn.ghost:hover { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+    .btn { display: inline-block; padding: 0.85rem 1.4rem; font-weight: 500; text-decoration: none; border-radius: 999px; border: 1px solid var(--ink); background: var(--ink); color: var(--paper); }
+    .btn:hover, .btn.ghost:hover { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+    .btn.ghost { background: var(--glass-inner); color: var(--ink); border-color: var(--glass-border); box-shadow: inset 0 1px 0 var(--glass-hi); }
 
-    .stage { position: relative; width: 100%; max-width: 470px; aspect-ratio: 1 / 1.08; justify-self: center; }
-    .stage .disc {
-      position: absolute; left: 9%; top: 15%; width: 82%; aspect-ratio: 1; border-radius: 50%;
-      background: var(--accent);
-    }
-    .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: pointer; touch-action: pan-y; border-radius: 1rem; }
-    .stage .hint {
-      position: absolute; left: 50%; bottom: 0; transform: translateX(-50%);
-      font-size: 0.9rem; color: var(--muted); background: var(--paper-2);
-      padding: 0.2rem 0.9rem; border-radius: 999px; white-space: nowrap; pointer-events: none;
-    }
+    .stage { position: relative; width: 100%; max-width: 470px; aspect-ratio: 1 / 1.08; justify-self: center; border-radius: 2rem; }
+    .stage .disc { position: absolute; left: 9%; top: 15%; width: 82%; aspect-ratio: 1; border-radius: 50%; background: linear-gradient(160deg, #ffe785, #ffc619); }
+    .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: pointer; touch-action: pan-y; border-radius: 2rem; }
+    .stage .hint { position: absolute; left: 50%; bottom: 0.9rem; transform: translateX(-50%); font-size: 0.9rem; color: var(--ink); background: var(--glass-strong); border: 1px solid var(--glass-border); padding: 0.2rem 0.9rem; border-radius: 999px; white-space: nowrap; pointer-events: none; }
     .stage.no3d { display: none; }
+    .bubble {
+      position: absolute; right: 0.9rem; top: 0.9rem; max-width: 11.5rem; z-index: 2; color: var(--ink);
+      background: var(--glass-strong); padding: 0.6rem 0.95rem; border-radius: 1rem 1rem 0.2rem 1rem; font-size: 0.95rem; line-height: 1.35;
+      opacity: 0; transform: translateY(6px); transition: opacity 0.25s, transform 0.25s; pointer-events: none;
+    }
+    .bubble.show { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) { .bubble { transition: none; } }
 
-    /* ---------- Sections ---------- */
-    section { padding: 4rem 0; border-top: 1px solid var(--line); }
+    /* ---------- Sections: glass slabs ---------- */
+    section { margin: 0 0 1.5rem; padding: 2.75rem; border-radius: 2rem; }
     h2 { font-family: var(--display); font-weight: 800; font-size: clamp(2rem, 5vw, 3rem); letter-spacing: -0.03em; line-height: 1; margin: 0 0 0.75rem; }
     .lede { color: var(--muted); max-width: 34rem; margin: 0 0 2rem; }
 
     /* ---------- Projects ---------- */
-    .controls input {
-      width: 100%; max-width: 32rem; padding: 0.8rem 1.1rem; font: inherit; color: var(--ink);
-      background: var(--paper-2); border: 2px solid transparent; border-radius: 999px;
-    }
+    .controls input { width: 100%; max-width: 32rem; padding: 0.8rem 1.1rem; font: inherit; color: var(--ink); background: var(--glass-inner); border: 1px solid var(--glass-border); border-radius: 999px; box-shadow: inset 0 1px 0 var(--glass-hi); }
     .controls input::placeholder { color: var(--muted); }
-    .controls input:focus-visible { border-color: var(--accent); outline: none; }
+    .controls input:focus-visible { border-color: var(--accent); outline: none; box-shadow: 0 0 0 3px var(--accent); }
     .filters { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
-    .chip {
-      font: inherit; font-size: 0.9rem; padding: 0.3rem 0.9rem; cursor: pointer;
-      color: var(--ink); background: transparent; border: 1.5px solid var(--line); border-radius: 999px;
-    }
-    .chip:hover { border-color: var(--ink); }
-    .chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); font-weight: 500; }
-    .count { color: var(--muted); font-size: 0.95rem; margin: 1.5rem 0 0.5rem; }
-
-    .row { border-bottom: 1px solid var(--line); }
-    .row-head {
-      width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 1rem;
-      padding: 1.4rem 0; background: none; border: 0; cursor: pointer; text-align: left; font: inherit; color: var(--ink);
-    }
-    .row-head h3 { font-family: var(--display); font-weight: 700; font-size: clamp(1.4rem, 3.5vw, 2rem); letter-spacing: -0.02em; line-height: 1.1; margin: 0 0 0.2rem; }
-    .row-head:hover h3 { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 4px; text-underline-offset: 6px; }
-    .row-tags { color: var(--muted); font-size: 0.95rem; }
-    .caret {
-      flex: none; width: 2.25rem; height: 2.25rem; border: 2px solid var(--line); border-radius: 50%;
-      display: grid; place-items: center; font-size: 1.25rem; transition: transform 0.2s, background 0.2s;
-    }
-    .caret::before { content: "+"; line-height: 1; }
-    .row-head:hover .caret { border-color: var(--ink); }
-    .row-head[aria-expanded="true"] .caret { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); transform: rotate(45deg); }
-    .panel { padding: 0 0 2rem; }
-    .panel[hidden] { display: none; }
-    .panel p { margin: 0 0 1.25rem; color: var(--muted); max-width: 38rem; }
-    .panel-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; }
-    .small-btn {
-      font: inherit; font-weight: 500; font-size: 0.95rem; cursor: pointer; text-decoration: none;
-      padding: 0.5rem 1.1rem; border-radius: 999px; color: var(--ink);
-      background: transparent; border: 2px solid var(--ink); display: inline-block;
-    }
-    .small-btn:hover { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
-    .preview { margin-top: 1.25rem; border: 2px solid var(--line); border-radius: 1rem; overflow: hidden; background: #fff; }
-    .preview iframe { display: block; width: 100%; height: 460px; border: 0; }
-    .preview small { display: block; padding: 0.6rem 1rem; color: var(--muted); background: var(--paper-2); font-size: 0.85rem; }
+    .chip { font: inherit; font-size: 0.9rem; padding: 0.3rem 0.9rem; cursor: pointer; color: var(--ink); background: var(--glass-inner); border: 1px solid var(--glass-border); border-radius: 999px; box-shadow: inset 0 1px 0 var(--glass-hi); }
+    .chip:hover { background: var(--glass-strong); }
+    .chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 500; }
+    .count { color: var(--muted); font-size: 0.95rem; margin: 1.5rem 0 0.75rem; }
     .empty { color: var(--muted); padding: 1.5rem 0; }
+    .small-btn { font: inherit; font-weight: 500; font-size: 0.95rem; cursor: pointer; text-decoration: none; padding: 0.5rem 1.1rem; border-radius: 999px; color: var(--ink); background: var(--glass-inner); border: 1px solid var(--ink); display: inline-block; }
+    .small-btn:hover { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+
+    /* Year groups */
+    .year-heading { font-family: var(--display); font-weight: 800; font-size: 1.1rem; letter-spacing: 0.04em; margin: 2rem 0 1rem; display: flex; align-items: center; gap: 0.75rem; }
+    .year-heading:first-child { margin-top: 0; }
+    .year-heading::before { content: ""; width: 0.75rem; height: 0.75rem; border-radius: 50%; background: var(--accent); }
+    .year-heading::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+
+    /* Project cards */
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.25rem; }
+    .grid.single { grid-template-columns: minmax(260px, 340px); justify-content: center; }
+    .card { display: flex; flex-direction: column; background: var(--glass-inner); border: 1px solid var(--glass-border); border-radius: 1.5rem; overflow: hidden; box-shadow: inset 0 1px 0 var(--glass-hi); transition: transform 0.2s, background 0.2s; }
+    .card:hover { transform: translateY(-4px); background: var(--glass-strong); }
+    @media (prefers-reduced-motion: reduce) { .card { transition: none; } .card:hover { transform: none; } }
+    .card-cover { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: var(--glass-strong); }
+    .card-cover img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .card-cover .ph { width: 100%; height: 100%; display: grid; place-items: center; padding: 1.5rem; text-align: center; font-family: var(--display); font-weight: 800; font-size: 1.5rem; line-height: 1.1; letter-spacing: -0.02em; color: var(--accent-ink); background: linear-gradient(135deg, var(--accent), #ff7aa8); }
+    .badge { position: absolute; top: 0.75rem; left: 0.75rem; padding: 0.2rem 0.85rem; border-radius: 999px; font-size: 0.85rem; font-weight: 500; background: var(--ink); color: var(--paper); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25); }
+    .card-body { display: flex; flex-direction: column; gap: 0.75rem; padding: 1.25rem; flex: 1; }
+    .card h4 { font-family: var(--display); font-weight: 700; font-size: 1.3rem; letter-spacing: -0.02em; line-height: 1.15; margin: 0; }
+    .card-body p { margin: 0; color: var(--muted); font-size: 0.95rem; display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; }
+    .card-foot { margin-top: auto; display: flex; flex-direction: column; gap: 0.9rem; padding-top: 0.25rem; }
+    .pills { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .pill { font-size: 0.8rem; padding: 0.15rem 0.7rem; border-radius: 999px; color: var(--muted); background: var(--glass-inner); border: 1px solid var(--glass-border); }
+    .view-btn { width: 100%; font: inherit; font-weight: 500; cursor: pointer; padding: 0.7rem 1rem; border-radius: 999px; border: 1px solid var(--ink); background: var(--ink); color: var(--paper); }
+    .view-btn:hover { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+
+    /* Project details popup */
+    .modal { width: min(760px, calc(100% - 2rem)); max-height: calc(100% - 2rem); padding: 0; border: 1px solid var(--glass-border); border-radius: 1.5rem; background: var(--paper); color: var(--ink); overflow: auto; box-shadow: 0 24px 80px rgba(0, 0, 0, 0.35); }
+    .modal::backdrop { background: rgba(13, 12, 38, 0.55); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+    .modal-body { position: relative; padding: 1.5rem; }
+    .modal-close { position: absolute; top: 1rem; right: 1rem; z-index: 2; width: 2.25rem; height: 2.25rem; border-radius: 50%; border: 1px solid var(--glass-border); background: var(--glass-strong); color: var(--ink); font: inherit; font-size: 1rem; cursor: pointer; }
+    .modal-close:hover { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+    .modal-title { font-family: var(--display); font-weight: 800; font-size: clamp(1.5rem, 4vw, 2rem); letter-spacing: -0.03em; line-height: 1.1; margin: 0 2.5rem 0.4rem 0; }
+    .modal-meta { color: var(--muted); font-size: 0.95rem; margin: 0 0 1.25rem; }
+    .modal .cover { display: block; width: 100%; max-height: 320px; object-fit: cover; border-radius: 1rem; border: 1px solid var(--glass-border); margin-bottom: 1.25rem; }
+    .modal-body > p { margin: 0 0 1.25rem; color: var(--muted); max-width: 40rem; }
+    .panel-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+    .preview { margin-top: 1.25rem; border: 1px solid var(--glass-border); border-radius: 1rem; overflow: hidden; background: #fff; }
+    .preview iframe { display: block; width: 100%; height: 460px; border: 0; }
+    .preview small { display: block; padding: 0.6rem 1rem; color: var(--muted); background: var(--glass-strong); font-size: 0.85rem; }
 
     /* ---------- About ---------- */
     .about { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 3rem; align-items: start; }
-    .about p { margin: 0; max-width: 34rem; }
-    .skills { display: flex; flex-wrap: wrap; gap: 0.5rem; padding: 0; list-style: none; margin: 0; }
-    .skills li { padding: 0.35rem 1rem; background: var(--accent); color: var(--accent-ink); border-radius: 999px; font-weight: 500; }
+    .about p { margin: 0 0 1rem; max-width: 34rem; }
+    .skills { display: flex; flex-wrap: wrap; gap: 0.5rem; padding: 0; list-style: none; margin: 0 0 1.5rem; }
+    .skills li { padding: 0.35rem 1rem; background: var(--accent); color: var(--accent-ink); border-radius: 999px; font-weight: 500; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7); }
+    .skills.soft li { background: var(--glass-inner); color: var(--ink); border: 1px solid var(--glass-border); font-weight: 400; font-size: 0.95rem; }
     .about h3 { font-family: var(--display); font-size: 1.1rem; margin: 0 0 0.9rem; }
-
     /* ---------- Contact ---------- */
-    .contact-mail {
-      display: inline-block; font-family: var(--display); font-weight: 800; letter-spacing: -0.03em;
-      font-size: clamp(1.4rem, 5.5vw, 3.25rem); line-height: 1.1; word-break: break-word;
-      text-decoration-color: var(--accent); text-decoration-thickness: 6px; text-underline-offset: 8px;
-    }
+    .contact-mail { display: inline-block; font-family: var(--display); font-weight: 800; letter-spacing: -0.03em; font-size: clamp(1.2rem, 4.5vw, 2.5rem); line-height: 1.1; word-break: break-word; text-decoration-color: var(--accent); text-decoration-thickness: 6px; text-underline-offset: 8px; }
     .contact-links { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.5rem; }
+    footer { padding: 1rem 0 3rem; color: var(--muted); font-size: 0.95rem; text-align: center; }
 
-    footer { padding: 2rem 0 3rem; color: var(--muted); font-size: 0.95rem; border-top: 1px solid var(--line); }
-
+    /* If blur is not supported or reduced transparency is on, make panels more solid */
+    @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+      header.top .wrap, .stage, section { background: var(--glass-strong); }
+    }
+    @media (prefers-reduced-transparency: reduce) {
+      header.top .wrap, .stage, section, .bubble { background: var(--glass-strong); -webkit-backdrop-filter: none; backdrop-filter: none; }
+    }
     @media (max-width: 760px) {
+      header.top { padding: 0.5rem 1rem 0; }
+      header.top .wrap { padding: 0 1rem; max-width: none; }
       .hero { grid-template-columns: 1fr; padding-top: 1.5rem; }
       .stage { max-width: 380px; }
+      section { padding: 1.5rem; border-radius: 1.5rem; }
       .about { grid-template-columns: 1fr; gap: 2rem; }
-      nav a { margin-left: 1rem; }
+      nav { gap: 1rem; }
+      nav a { font-size: 0.95rem; }
       .preview iframe { height: 380px; }
+      .bubble { top: 0.6rem; right: 0.6rem; max-width: 9.5rem; font-size: 0.88rem; }
     }
   </style>
 </head>
 <body>
   <header class="top">
     <div class="wrap">
-      <!-- I-EDIT: pangalan mo -->
-      <a class="logo" href="#top">Dani</a>
+      <span aria-hidden="true"></span>
       <nav>
         <a href="#projects">Projects</a>
         <a href="#about">About</a>
         <a href="#contact">Contact</a>
       </nav>
+      <button class="theme-btn" id="theme-btn" type="button" aria-label="Switch theme (light or dark)" title="Light / Dark">🌙</button>
     </div>
   </header>
 
   <main class="wrap" id="top">
     <div class="hero">
       <div>
-        <!-- I-EDIT: pangalan at ano ang ginagawa mo -->
-        <h1>Hi, I’m <mark>Dani</mark>.<br>I design and build websites.</h1>
-        <p>Isang maikling intro tungkol sa’yo: ano ang pinag-aaralan o trabaho mo, at anong klaseng websites at designs ang gusto mong gawin.</p>
+        <h1>Hi, I’m <mark>Dani</mark>!<br>I design and build websites.</h1>
+        <p>I’m Daniela Ann Cabiladas, a 4th-year BS Information Technology student from Dasmariñas, Cavite who loves frontend development and UI/UX design. I build functional systems with intuitive, user-friendly interfaces.</p>
         <div class="btn-row">
-          <a class="btn" href="#projects">Tingnan ang projects</a>
-          <a class="btn ghost" href="#contact">Mag-message</a>
+          <a class="btn" href="#projects">View projects</a>
+          <a class="btn ghost" href="#contact">Get in touch</a>
         </div>
       </div>
 
       <div class="stage" id="stage">
         <div class="disc" aria-hidden="true"></div>
-        <canvas id="hero-canvas" tabindex="0" role="button"
-                aria-label="3D character ni Dani. I-click o pindutin ang Enter para kumaway siya."></canvas>
-        <span class="hint">I-click mo ako!</span>
+        <canvas id="hero-canvas" tabindex="0" role="button" aria-label="3D character of Dani. Click or press Enter to make her wave."></canvas>
+        <div class="bubble" id="bubble" aria-live="polite"></div>
+        <span class="hint">Click me!</span>
       </div>
     </div>
 
     <section id="projects">
       <h2>Projects</h2>
-      <p class="lede">Mga websites at Figma designs na ginawa ko. I-click ang project para makita ang detalye at preview.</p>
-      <!-- Ang listahan ng projects ay nasa PROJECTS sa baba ng file (hanapin ang "I-EDIT ANG PROJECTS DITO") -->
+      <p class="lede">Websites and Figma designs I’ve made. Click View Project to see the details and a preview.</p>
+      <!-- The project list lives in PROJECTS near the bottom of this file (search for "EDIT YOUR PROJECTS HERE") -->
       <div class="controls">
-        <label class="visually-hidden" for="search">Maghanap ng project</label>
-        <input id="search" type="search" placeholder="Maghanap ng project o tech...">
-        <div id="filters" class="filters" role="group" aria-label="I-filter ayon sa tech"></div>
+        <label class="visually-hidden" for="search">Search projects</label>
+        <input id="search" type="search" placeholder="Search a project, year, or tech...">
+        <div id="filters" class="filters" role="group" aria-label="Filter by tech"></div>
       </div>
       <p id="count" class="count" aria-live="polite"></p>
       <div id="project-list"></div>
@@ -216,47 +247,50 @@
       <div class="about">
         <div>
           <h2>About</h2>
-          <!-- I-EDIT: kuwento mo -->
-          <p>Isulat dito ang kuwento mo: saan ka nag-aaral o nagtatrabaho, paano ka nagsimulang mag-design at mag-code, at ano ang gusto mong matutunan next.</p>
+          <p>I’m a detail-oriented IT student with strengths in programming, frontend development, and UI/UX design. I enjoy creating intuitive interfaces and delivering organized digital solutions.</p>
+          <p>Outside of code, I’m good at managing documentation, organizing tasks, and handling technical responsibilities with accuracy. I’m adaptable, responsible, and always eager to keep learning and growing in a professional IT environment.</p>
         </div>
         <div>
-          <h3>Skills</h3>
+          <h3>Technical skills</h3>
           <ul class="skills">
-            <!-- I-EDIT: mga skills mo -->
-            <li>Figma</li><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Git</li>
+            <!-- EDIT: your skills -->
+            <li>UI/UX Design</li><li>Figma</li><li>Frontend Development</li><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Git</li><li>Graphic Design</li>
+          </ul>
+          <h3>Strengths</h3>
+          <ul class="skills soft">
+            <li>Attention to Detail</li><li>Time Management</li><li>Team Collaboration</li><li>Documentation</li><li>Task &amp; Workflow Organization</li><li>Social Media Management</li>
           </ul>
         </div>
       </div>
+
     </section>
 
     <section id="contact">
       <h2>Contact</h2>
-      <p class="lede">Open ako sa mga oportunidad at collaboration. Mag-message ka lang.</p>
-      <!-- I-EDIT: email at links mo -->
-      <a class="contact-mail" href="mailto:your.email@example.com">your.email@example.com</a>
+      <p class="lede">I’m open to internships, opportunities, and collaborations. Feel free to send me a message.</p>
+      <a class="contact-mail" href="mailto:cdanielaann@gmail.com">cdanielaann@gmail.com</a>
       <div class="contact-links">
         <a class="small-btn" href="https://github.com/daniiii-xoxo" target="_blank" rel="noopener">GitHub</a>
-        <a class="small-btn" href="https://www.linkedin.com/in/your-profile" target="_blank" rel="noopener">LinkedIn</a>
+        <!-- EDIT: your LinkedIn link -->
+        
       </div>
     </section>
   </main>
 
   <footer>
-    <div class="wrap">
-      <!-- I-EDIT: pangalan mo -->
-      &copy; 2026 Dani
-    </div>
+    <div class="wrap">&copy; 2026 Daniela Ann Cabiladas</div>
   </footer>
 
-  <!-- Three.js para sa 3D character -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <dialog class="modal" id="modal" aria-labelledby="modal-title"><div class="modal-body" id="modal-body"></div></dialog>
 
+  <!-- Three.js for the 3D character -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script>
     /* ============================================================
        3D CHARACTER
-       Gawa sa simpleng hugis (walang external na model file).
-       Sumusunod ang ulo niya sa mouse mo. I-click siya para tumalon at kumaway.
-       Para palitan ang kulay, hanapin ang COLORS sa baba.
+       Built from simple shapes (no external model file).
+       Her head follows your mouse. Click her to make her jump and wave.
+       To change the colors, look for COLORS below.
        ============================================================ */
     (function () {
       const canvas = document.getElementById("hero-canvas");
@@ -272,19 +306,32 @@
 
       const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-      /* ---- I-EDIT ANG MGA KULAY DITO ---- */
+      /* ---- EDIT THE COLORS HERE ---- */
       const COLORS = {
-        skin: 0xdfa57c,
-        skinShade: 0xc98a66,
-        hair: 0x33202c,
-        top: 0x7b6cff,
-        topDark: 0x5a4bdb,
-        skirt: 0xff7aa8,
-        shoes: 0xffffff,
-        eyes: 0x2b1a22,
-        blush: 0xff8fa3,
-        accent: 0xffd23f
+        skin: 0xdfa57c, skinShade: 0xc98a66, hair: 0x33202c, top: 0x7b6cff, topDark: 0x5a4bdb,
+        skirt: 0xff7aa8, shoes: 0xffffff, eyes: 0x2b1a22, blush: 0xff8fa3, accent: 0xffd23f
       };
+
+      /* ---- EDIT: what the character says (one line per click) ---- */
+      const LINES = [
+        "Hi! I’m Dani 👋",
+        "Check out my projects below!",
+        "I’m a 4th-year IT student 🎓",
+        "I love UI/UX and frontend dev 💜",
+        "Thanks for visiting!",
+        "Open for internships & collabs!"
+      ];
+      const bubble = document.getElementById("bubble");
+      let bubbleTimer = null;
+      let lineIdx = 0;
+      function say(text) {
+        bubble.textContent = text;
+        bubble.classList.add("show");
+        clearTimeout(bubbleTimer);
+        bubbleTimer = setTimeout(function () { bubble.classList.remove("show"); }, 3500);
+      }
+      function sayNext() { say(LINES[lineIdx++ % LINES.length]); }
+      setTimeout(sayNext, reduceMotion ? 400 : 1700);
 
       const scene = new THREE.Scene();
       const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 100);
@@ -299,9 +346,7 @@
       rim.position.set(-4, 2, -3);
       scene.add(rim);
 
-      const mat = (color, rough) => new THREE.MeshStandardMaterial({
-        color: color, roughness: rough === undefined ? 0.45 : rough, metalness: 0.05
-      });
+      const mat = (color, rough) => new THREE.MeshStandardMaterial({ color: color, roughness: rough === undefined ? 0.45 : rough, metalness: 0.05 });
       const sphere = (r, sx, sy, sz, material) => {
         const m = new THREE.Mesh(new THREE.SphereGeometry(r, 40, 32), material);
         m.scale.set(sx, sy, sz);
@@ -311,7 +356,6 @@
       /* ---- Build the character ---- */
       const skinMat = mat(COLORS.skin, 0.6);
       const hairMat = mat(COLORS.hair, 0.5);
-
       const root = new THREE.Group();
       scene.add(root);
 
@@ -323,11 +367,9 @@
       const pin = sphere(0.12, 1, 1, 0.3, mat(COLORS.accent, 0.3));
       pin.position.set(0.3, 0.15, 0.56);
       body.add(pin);
-
       const skirt = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.95, 0.6, 40), mat(COLORS.skirt, 0.55));
       skirt.position.y = -0.72;
       body.add(skirt);
-
       [-0.25, 0.25].forEach(function (x) {
         const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 0.5, 16), skinMat);
         leg.position.set(x, -1.2, 0);
@@ -382,19 +424,14 @@
         brow.position.set(s * 0.3, 0.22, 0.705);
         brow.rotation.z = s * -0.15;
         head.add(brow);
-        const cheek = sphere(0.12, 1, 0.6, 0.3, new THREE.MeshStandardMaterial({
-          color: COLORS.blush, roughness: 0.8, transparent: true, opacity: 0.65
-        }));
+        const cheek = sphere(0.12, 1, 0.6, 0.3, new THREE.MeshStandardMaterial({ color: COLORS.blush, roughness: 0.8, transparent: true, opacity: 0.65 }));
         cheek.position.set(s * 0.5, -0.2, 0.6);
         head.add(cheek);
       });
       const nose = sphere(0.035, 1, 1, 1, mat(COLORS.skinShade, 0.6));
       nose.position.set(0, -0.12, 0.79);
       head.add(nose);
-      const mouth = new THREE.Mesh(
-        new THREE.TorusGeometry(0.1, 0.018, 8, 24, Math.PI),
-        mat(0xb5475f, 0.5)
-      );
+      const mouth = new THREE.Mesh(new THREE.TorusGeometry(0.1, 0.018, 8, 24, Math.PI), mat(0xb5475f, 0.5));
       mouth.rotation.z = Math.PI; // arc faces down = smile
       mouth.position.set(0, -0.26, 0.745);
       head.add(mouth);
@@ -425,10 +462,7 @@
       grad.addColorStop(1, "rgba(27,26,69,0)");
       sctx.fillStyle = grad;
       sctx.fillRect(0, 0, 128, 128);
-      const shadow = new THREE.Mesh(
-        new THREE.PlaneGeometry(2.6, 2.6),
-        new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(sc), transparent: true, depthWrite: false })
-      );
+      const shadow = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 2.6), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(sc), transparent: true, depthWrite: false }));
       shadow.rotation.x = -Math.PI / 2;
       shadow.position.y = -1.62;
       scene.add(shadow);
@@ -445,17 +479,13 @@
       let armRz = 0.12, armLz = -0.12;
 
       function poke() {
-        if (reduceMotion) {
-          happyUntil = clock.getElapsedTime() + 1.2;
-          renderOnce();
-          return;
-        }
+        sayNext();
+        if (reduceMotion) { happyUntil = clock.getElapsedTime() + 1.2; renderOnce(); return; }
         const t = clock.getElapsedTime();
         jumpT = 0;
         waveUntil = t + 1.8;
         happyUntil = t + 1.8;
       }
-
       canvas.addEventListener("click", poke);
       canvas.addEventListener("keydown", function (e) {
         if (e.key === "Enter" || e.key === " ") { e.preventDefault(); poke(); }
@@ -490,7 +520,6 @@
       /* ---- Animation ---- */
       function update(dt) {
         const t = clock.getElapsedTime();
-
         cur.hx += (target.hx - cur.hx) * 0.08;
         cur.hy += (target.hy - cur.hy) * 0.08;
         cur.by += (target.by - cur.by) * 0.08;
@@ -507,6 +536,7 @@
             if (jumpT >= 1) jumpT = -1;
             else y += Math.sin(jumpT * Math.PI) * 0.5;
           }
+          hairLong.rotation.z = Math.sin(t * 1.3) * 0.04;
           const breathe = 1 + Math.sin(t * 2) * 0.015;
           torso.scale.set(1, 1.1 * breathe, 0.85);
         }
@@ -526,23 +556,15 @@
         armL.rotation.z = armLz;
 
         // Eyes: blink and happy squint
-        if (!reduceMotion && t > nextBlink) {
-          blinkUntil = t + 0.12;
-          nextBlink = t + 2.5 + Math.random() * 3;
-        }
+        if (!reduceMotion && t > nextBlink) { blinkUntil = t + 0.12; nextBlink = t + 2.5 + Math.random() * 3; }
         const happy = t < happyUntil;
         const blinking = t < blinkUntil;
-        eyes.forEach(function (e) {
-          e.scale.set(happy ? 1.2 : 0.9, blinking ? 0.1 : (happy ? 0.4 : 1.25), 0.4);
-        });
+        eyes.forEach(function (e) { e.scale.set(happy ? 1.2 : 0.9, blinking ? 0.1 : (happy ? 0.4 : 1.25), 0.4); });
         const m = happy ? 1.45 : 1;
         mouth.scale.set(m, m, 1);
       }
 
-      function renderOnce() {
-        update(0);
-        renderer.render(scene, camera);
-      }
+      function renderOnce() { update(0); renderer.render(scene, camera); }
 
       let running = false;
       function loop() {
@@ -559,78 +581,142 @@
       }
       function stop() { running = false; }
 
-      if (reduceMotion) {
-        renderOnce();
-      } else if ("IntersectionObserver" in window) {
-        new IntersectionObserver(function (entries) {
-          entries[0].isIntersecting ? start() : stop();
-        }).observe(stage);
-      } else {
-        start();
-      }
-      document.addEventListener("visibilitychange", function () {
-        document.hidden ? stop() : start();
-      });
+      if (reduceMotion) renderOnce();
+      else if ("IntersectionObserver" in window) {
+        new IntersectionObserver(function (entries) { entries[0].isIntersecting ? start() : stop(); }).observe(stage);
+      } else start();
+      document.addEventListener("visibilitychange", function () { document.hidden ? stop() : start(); });
     })();
   </script>
-
   <script>
     /* ============================================================
-       I-EDIT ANG PROJECTS DITO
-       Kopyahin ang isang { ... }, bloke para magdagdag ng project.
-       - name: pangalan ng project
-       - description: isa o dalawang pangungusap
-       - tags: mga tech na ginamit (ito ang lalabas sa filter buttons)
-       - repo: link sa GitHub repo (pwedeng iwanang "")
-       - demo: link sa live website mo (pwedeng iwanang "")
-       - figma: link sa Figma design mo (pwedeng iwanang "")
-       Kapag may demo o figma, may lalabas na Preview button na
-       magpapakita nito sa loob ng page. Awtomatikong madadagdag
-       ang filter na "Website" at "Figma" base sa mga link mo.
+       EDIT YOUR PROJECTS HERE
+       Copy one { ... }, block to add a project.
+       - name: project name
+       - year: taon ng project (number). Dito naka-group.
+       - type: lalabas na badge sa ibabaw ng cover (hal. "Web App",
+               "UI Design", "Desktop App")
+       - image: logo o cover, hal. "images/cog-app.png"
+               (ilagay ang file sa folder na "images" katabi ng index.html)
+               Kapag wala o mali ang path, may placeholder na lalabas.
+       - description: one or two sentences
+       - tags: tech na ginamit mo, hal. ["Java", "MySQL"]. Lalabas na pills
+               sa card at magiging filter buttons.
+       - repo: link to the GitHub repo (can be left as "")
+       - demo: link to your live website (can be left as "")
+       - figma: link to your Figma design (can be left as "")
+       Kapag may demo o figma link, may Preview button sa loob ng popup.
+       "Website" at "Figma" tags ay automatic base sa links mo.
 
-       PAALALA SA FIGMA: sa Figma, i-click ang Share at gawing
-       "Anyone with the link can view", tapos i-copy ang link.
+       FIGMA NOTE: in Figma, click Share, set it to
+       "Anyone with the link can view", then copy the link.
        ============================================================ */
     const PROJECTS = [
       {
-        name: "Studio",
-        description: "Maikling paliwanag kung ano ang project at anong problema ang sinosolusyunan nito.",
-        tags: ["HTML", "CSS", "JavaScript"],
-        repo: "https://github.com/daniiii-xoxo/studio",
-        demo: "",
+        name: "COG App",
+        year: 2026,
+        type: "Web App",
+        image: "images/cog-app.png",
+        description: "Church Operations and Governance App for Church of God Dasmariñas. It helps ministry leaders, workers, and members manage schedules, events, attendance, and church operations in one place, with livestream links to the church’s services.",
+        tags: [],
+        repo: "",
+        demo: "https://cogapp.vercel.app/",
         figma: ""
       },
       {
-        name: "Pangalan ng Website 2",
-        description: "Deskripsyon ng website, kasama ang Figma design nito.",
-        tags: ["React", "UI Design"],
-        repo: "",
-        demo: "https://daniiii-xoxo.github.io",
-        figma: "https://www.figma.com/design/ILAGAY-DITO-ANG-FILE-ID/Pangalan"
-      },
-      {
-        name: "Pangalan ng Figma Design",
-        description: "Deskripsyon ng design, halimbawa ay mobile app o landing page.",
-        tags: ["UI Design", "Mobile"],
+        name: "B-Link App",
+        year: 2025,
+        type: "UI Design",
+        image: "images/b-link-app.png",
+        description: "An app interface design focused on a clear layout and smooth navigation.",
+        tags: [],
         repo: "",
         demo: "",
-        figma: "https://www.figma.com/design/ILAGAY-DITO-ANG-FILE-ID/Pangalan"
+        figma: "https://www.figma.com/design/Ykb5PCYQPZWEeepTAdJ1PF/B-LINK-INTERFACE?node-id=0-1&t=WKMFWKMV1FgkmXmo-1"
+      },
+      {
+        name: "Coffee Shop",
+        year: 2024,
+        type: "UI Design",
+        image: "images/coffee-shop.png",
+        description: "A coffee shop interface design for browsing the menu and placing orders.",
+        tags: [],
+        repo: "",
+        demo: "",
+        figma: "https://www.figma.com/design/cO6hfln0MSgtc3sm6HxEWu/HCI2?t=WKMFWKMV1FgkmXmo-1"
+      },
+      {
+        name: "Enhancing the Security of Telegram",
+        year: 2023,
+        type: "UI Design",
+        image: "images/telegram-security.png",
+        description: "A UI design concept that improves Telegram’s security features while keeping the app simple and easy to use.",
+        tags: [],
+        repo: "",
+        demo: "",
+        figma: "https://www.figma.com/design/XOVEDoDBkKei18aH2kIsBh/TELEGRAM?node-id=0-1&t=SEOdmjM1C9vqqzY3-1"
+      },
+      {
+        name: "To-do List",
+        year: 2023,
+        type: "UI Design",
+        image: "images/todo-list.png",
+        description: "A clean task manager design for adding, organizing, and tracking daily tasks.",
+        tags: [],
+        repo: "",
+        demo: "",
+        figma: "https://www.figma.com/design/XTHX5PmABetEryhKgY2OLu/Cabiladas-To-do-list?node-id=0-1&t=WKMFWKMV1FgkmXmo-1"
+      },
+      {
+        name: "PCU Alumni Portal",
+        year: 2023,
+        type: "UI Design",
+        image: "images/pcu-alumni-portal.png",
+        description: "A portal design that helps Philippine Christian University alumni stay connected with the school and with each other.",
+        tags: [],
+        repo: "",
+        demo: "",
+        figma: "https://www.figma.com/design/suKqz8ZWz7izTcjHGdoaMF/CABILADAS---PCU-ALUMNI-PORTAL?t=WKMFWKMV1FgkmXmo-1"
+      },
+      {
+        name: "Travel Page",
+        year: 2023,
+        type: "UI Design",
+        image: "images/travel-page.png",
+        description: "A travel page design that showcases destinations with an inviting, easy-to-browse layout.",
+        tags: [],
+        repo: "",
+        demo: "",
+        figma: "https://www.figma.com/design/MDKKxwPkOwfkGisAiOPiRN/TRAVEL-PAGE?t=WKMFWKMV1FgkmXmo-1"
+      },
+      {
+        name: "Barangay Appointment",
+        year: 2023,
+        type: "UI Design",
+        image: "images/barangay-appointment.png",
+        description: "An appointment booking design that makes it easier for residents to schedule barangay services.",
+        tags: [],
+        repo: "",
+        demo: "",
+        figma: "https://www.figma.com/design/DZetNu2PT1dTfsm7Qja9TV/BARANGAY-APPOINTMENT?t=SEOdmjM1C9vqqzY3-1"
       }
     ];
-    /* ============== Hanggang dito lang ang kailangan mong i-edit ============== */
+    /* ============== You only need to edit up to here ============== */
 
-    // Awtomatikong dagdag na tags: "Website" at "Figma"
+    // Automatic tags ("Website", "Figma") + filter list (type + tags)
+    const unique = function (arr) { return Array.from(new Set(arr.filter(Boolean))); };
     PROJECTS.forEach(function (p) {
-      p.tags = Array.from(new Set([].concat(p.demo ? ["Website"] : [], p.figma ? ["Figma"] : [], p.tags)));
+      p.tags = unique([].concat(p.demo ? ["Website"] : [], p.figma ? ["Figma"] : [], p.tags));
+      p.filterTags = unique([p.type].concat(p.tags));
     });
-    const figmaEmbed = function (url) {
-      return "https://www.figma.com/embed?embed_host=share&url=" + encodeURIComponent(url);
-    };
+    const figmaEmbed = function (url) { return "https://www.figma.com/embed?embed_host=share&url=" + encodeURIComponent(url); };
 
     const list = document.getElementById("project-list");
     const filtersEl = document.getElementById("filters");
     const searchEl = document.getElementById("search");
     const countEl = document.getElementById("count");
+    const modal = document.getElementById("modal");
+    const modalBody = document.getElementById("modal-body");
     let activeTag = "All";
 
     function el(tag, props, children) {
@@ -639,32 +725,55 @@
       (children || []).forEach(function (c) { node.append(c); });
       return node;
     }
-
     function linkBtn(label, href) {
       return el("a", { className: "small-btn", href: href, target: "_blank", rel: "noopener", textContent: label });
     }
 
-    function buildRow(p, index) {
-      const panelId = "panel-" + index;
-      const head = el("button", { className: "row-head", type: "button" }, [
-        el("span", {}, [
-          el("h3", { textContent: p.name }),
-          el("span", { className: "row-tags", textContent: p.tags.join(", ") })
-        ]),
-        el("span", { className: "caret" })
-      ]);
-      head.setAttribute("aria-expanded", "false");
-      head.setAttribute("aria-controls", panelId);
+    /* ---------- Card ---------- */
+    function coverFor(p) {
+      const cover = el("div", { className: "card-cover" });
+      const showPlaceholder = function () { cover.prepend(el("div", { className: "ph", textContent: p.name })); };
+      if (p.image) {
+        const img = el("img", { src: p.image, alt: "Cover of " + p.name, loading: "lazy" });
+        img.addEventListener("error", function () { img.remove(); showPlaceholder(); });
+        cover.append(img);
+      } else {
+        showPlaceholder();
+      }
+      cover.append(el("span", { className: "badge", textContent: p.type }));
+      return cover;
+    }
 
+    function buildCard(p) {
+      const btn = el("button", { className: "view-btn", type: "button", textContent: "View Project" });
+      btn.setAttribute("aria-label", "View project: " + p.name);
+      btn.addEventListener("click", function () { openProject(p); });
+      const foot = el("div", { className: "card-foot" }, [
+        el("div", { className: "pills" }, p.tags.map(function (t) { return el("span", { className: "pill", textContent: t }); })),
+        btn
+      ]);
+      return el("article", { className: "card" }, [
+        coverFor(p),
+        el("div", { className: "card-body" }, [el("h4", { textContent: p.name }), el("p", { textContent: p.description }), foot])
+      ]);
+    }
+
+    /* ---------- Details popup ---------- */
+    function openProject(p) {
       const actions = el("div", { className: "panel-actions" });
       if (p.repo) actions.append(linkBtn("Source code", p.repo));
       if (p.demo) actions.append(linkBtn("Open live site", p.demo));
-      if (p.figma) actions.append(linkBtn("Open sa Figma", p.figma));
+      if (p.figma) actions.append(linkBtn("Open in Figma", p.figma));
+
+      if (!modal.showModal) { // very old browsers: just open the link
+        const url = p.demo || p.figma || p.repo;
+        if (url) window.open(url, "_blank", "noopener");
+        return;
+      }
 
       const previewBox = el("div");
       let openKey = null;
       const previewBtns = [];
-
       function addPreview(key, label, src, note) {
         const btn = el("button", { className: "small-btn", type: "button", textContent: "Preview " + label });
         btn.dataset.label = label;
@@ -675,70 +784,95 @@
           openKey = null;
           if (closing) return;
           previewBox.append(el("div", { className: "preview" }, [
-            el("iframe", { src: src, title: "Preview ng " + p.name + " (" + label + ")", loading: "lazy", allowFullscreen: true }),
+            el("iframe", { src: src, title: "Preview of " + p.name + " (" + label + ")", allowFullscreen: true }),
             el("small", { textContent: note })
           ]));
-          btn.textContent = "Isara ang preview";
+          btn.textContent = "Close preview";
           openKey = key;
         });
         previewBtns.push(btn);
         actions.append(btn);
       }
+      if (p.demo) addPreview("demo", "website", p.demo, "If the preview is blank, the site doesn’t allow embedding. Use Open live site instead.");
+      if (p.figma) addPreview("figma", "design", figmaEmbed(p.figma), "If you see an error, make sure the Figma file is set to Anyone with the link can view.");
 
-      if (p.demo) {
-        addPreview("demo", "website", p.demo,
-          "Kapag blangko ang preview, hindi ito pinapayagan ng site. Gamitin ang Open live site.");
-      }
-      if (p.figma) {
-        addPreview("figma", "design", figmaEmbed(p.figma),
-          "Kapag may error, siguraduhing naka-set sa Anyone with the link can view ang Figma file.");
-      }
+      const close = el("button", { className: "modal-close", type: "button", textContent: "✕" });
+      close.setAttribute("aria-label", "Close");
+      close.addEventListener("click", function () { modal.close(); });
 
-      const panel = el("div", { className: "panel", id: panelId, hidden: true }, [
+      const kids = [close];
+      if (p.image) {
+        const cover = el("img", { className: "cover", src: p.image, alt: "Cover of " + p.name });
+        cover.addEventListener("error", function () { cover.remove(); });
+        kids.push(cover);
+      }
+      kids.push(
+        el("h3", { className: "modal-title", id: "modal-title", textContent: p.name }),
+        el("p", { className: "modal-meta", textContent: p.year + " · " + p.type }),
         el("p", { textContent: p.description }),
         actions,
         previewBox
-      ]);
-
-      head.addEventListener("click", function () {
-        const open = head.getAttribute("aria-expanded") === "true";
-        head.setAttribute("aria-expanded", String(!open));
-        panel.hidden = open;
-      });
-
-      return el("div", { className: "row" }, [head, panel]);
+      );
+      modalBody.replaceChildren.apply(modalBody, kids);
+      modal.showModal();
     }
+    modal.addEventListener("click", function (e) { if (e.target === modal) modal.close(); });
+    modal.addEventListener("close", function () { modalBody.replaceChildren(); });
 
+    /* ---------- List (grouped by year) ---------- */
     function render() {
       const q = searchEl.value.trim().toLowerCase();
       const shown = PROJECTS.filter(function (p) {
-        const inTag = activeTag === "All" || p.tags.includes(activeTag);
-        const text = (p.name + " " + p.description + " " + p.tags.join(" ")).toLowerCase();
+        const inTag = activeTag === "All" || p.filterTags.includes(activeTag);
+        const text = (p.name + " " + p.year + " " + p.type + " " + p.description + " " + p.tags.join(" ")).toLowerCase();
         return inTag && text.includes(q);
       });
-      list.replaceChildren.apply(list, shown.length
-        ? shown.map(buildRow)
-        : [el("p", { className: "empty", textContent: "Walang project na tugma. Subukan ang ibang salita o i-click ang All." })]);
-      countEl.textContent = shown.length + " sa " + PROJECTS.length + " projects";
-    }
 
+      const nodes = [];
+      Array.from(new Set(shown.map(function (p) { return p.year; })))
+        .sort(function (a, b) { return b - a; }) // pinakabago muna; palitan ng a - b para pinakaluma muna
+        .forEach(function (y) {
+          nodes.push(el("h3", { className: "year-heading", textContent: y }));
+          const group = shown.filter(function (p) { return p.year === y; });
+          nodes.push(el("div", { className: "grid" + (group.length === 1 ? " single" : "") }, group.map(buildCard)));
+        });
+
+      list.replaceChildren.apply(list, nodes.length
+        ? nodes
+        : [el("p", { className: "empty", textContent: "No matching projects. Try a different word or click All." })]);
+      countEl.textContent = shown.length + " of " + PROJECTS.length + " projects";
+    }
     function buildFilters() {
-      const tags = ["All"].concat(Array.from(new Set(PROJECTS.flatMap(function (p) { return p.tags; }))));
+      const tags = ["All"].concat(unique(PROJECTS.flatMap(function (p) { return p.filterTags; })));
       filtersEl.replaceChildren.apply(filtersEl, tags.map(function (t) {
         const chip = el("button", { className: "chip", type: "button", textContent: t });
         chip.setAttribute("aria-pressed", String(t === activeTag));
-        chip.addEventListener("click", function () {
-          activeTag = t;
-          buildFilters();
-          render();
-        });
+        chip.addEventListener("click", function () { activeTag = t; buildFilters(); render(); });
         return chip;
       }));
     }
-
     searchEl.addEventListener("input", render);
     buildFilters();
     render();
+  </script>
+
+  <script>
+    // Dark / Light toggle
+    (function () {
+      const root = document.documentElement;
+      const btn = document.getElementById("theme-btn");
+      const mq = window.matchMedia("(prefers-color-scheme: dark)");
+      const isDark = function () { return root.dataset.theme ? root.dataset.theme === "dark" : mq.matches; };
+      const label = function () { btn.textContent = isDark() ? "☀️" : "🌙"; };
+      btn.addEventListener("click", function () {
+        const next = isDark() ? "light" : "dark";
+        root.dataset.theme = next;
+        try { localStorage.setItem("theme", next); } catch (e) {}
+        label();
+      });
+      if (mq.addEventListener) mq.addEventListener("change", label);
+      label();
+    })();
   </script>
 </body>
 </html>
